@@ -3336,7 +3336,7 @@ window.addEventListener("hashchange",updatePage);
 updatePage();
 // Pi Sign-In 설정
 const PI_CLIENT_ID = "K7O4VU2cn5KRldwhdI0NZGwRhqiS-lHYYh7GR4qAP0I";
-const PI_REDIRECT_URI = "https://jamieahn72.github.io/";
+const PI_REDIRECT_URI = "https://kmon.io.kr/";
 
 const KMON_PAYMENT_SERVER = "https://kmon-payment-mainnet.jamieahn72.workers.dev";
 const piLoginButton = document.getElementById("pi-login-button");
@@ -3384,6 +3384,19 @@ if (piLoginButton) {
           : "If Pi Browser did not open, open it and enter this address:\n" + mainnetUrl);
       }, 1800);
       window.location.assign("pi://kmon.io.kr/");
+      return;
+    }
+
+    if (!isPiBrowser) {
+      const state = crypto.randomUUID();
+      sessionStorage.setItem("pi_login_state", state);
+      const authUrl = new URL("https://accounts.pinet.com/oauth/authorize");
+      authUrl.searchParams.set("response_type", "token");
+      authUrl.searchParams.set("client_id", PI_CLIENT_ID);
+      authUrl.searchParams.set("redirect_uri", PI_REDIRECT_URI);
+      authUrl.searchParams.set("scope", "username");
+      authUrl.searchParams.set("state", state);
+      window.location.assign(authUrl.toString());
       return;
     }
 
