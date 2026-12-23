@@ -859,6 +859,9 @@ section { padding:30px 20px; }
 .sero-episode-link,.sero-related-card{border:1px solid #d5dce6;border-radius:12px;background:#fff;color:var(--navy);text-decoration:none}
 .sero-episode-link{display:grid;overflow:hidden}
 .sero-episode-link strong{padding:10px 14px}
+.sero-related > .sero-episode-link{border:0;border-radius:0;background:transparent;overflow:visible;gap:7px}
+.sero-related > .sero-episode-link > strong{grid-row:1;padding:0;color:#B75C12;font-size:14px;font-weight:700;text-align:left}
+.sero-related > .sero-episode-link > .sero-episode-poster{grid-row:2;border-radius:12px;overflow:hidden}
 .sero-episode-link img{display:block;width:100%;aspect-ratio:20 / 11}
 .sero-related-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:12px;font:inherit;text-align:start;cursor:pointer}
 .sero-related-card img{display:block;width:100%;border-radius:6px}
@@ -1523,8 +1526,8 @@ if (/Android/i.test(navigator.userAgent) &&
 <main id="water_ghost-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>물귀신(Water Ghost)</h1><p class="detail-intro">악귀 : 물귀신</p></div><div class="character-gallery" id="water_ghost-gallery"></div>
   <div class="sero-related">
     <a class="sero-episode-link" href="#episode-water_ghost">
-      <span class="sero-episode-poster"><img src="water-ghost-final-mix-poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
       <strong data-related-title="1"></strong>
+      <span class="sero-episode-poster"><img src="water-ghost-final-mix-poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
     </a>
     <div data-related-previews="water"></div>
   </div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
@@ -1649,8 +1652,8 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="character-gallery" id="egg-gallery"></div>
   <div class="sero-related">
     <a class="sero-episode-link" href="#episode-egg">
-      <span class="sero-episode-poster"><img src="eggghost_vod_4-poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
       <strong data-related-title="2"></strong>
+      <span class="sero-episode-poster"><img src="eggghost_vod_4-poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
     </a>
     <div data-related-previews="egg"></div>
   </div>
@@ -1694,8 +1697,8 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="character-gallery" id="ddboaq-gallery"></div>
   <div class="sero-related">
     <a class="sero-episode-link" href="#episode-ddboaq">
-      <span class="sero-episode-poster"><img src="ddboaq_vod_1-poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
       <strong data-related-title="3"></strong>
+      <span class="sero-episode-poster"><img src="ddboaq_vod_1-poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
     </a>
     <div data-related-previews="ddbo"></div>
   </div>
@@ -1713,11 +1716,11 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="character-gallery" id="sero-gallery"></div>
   <div class="sero-related">
     <a class="sero-episode-link" href="#episode-sero">
+      <strong data-sero-episode-title>EP.06 세로</strong>
       <span class="sero-episode-poster">
         <img src="sero_vod_1_poster.webp" alt="" loading="lazy">
         <span class="sero-episode-play" aria-hidden="true">▶</span>
       </span>
-      <strong data-sero-episode-title>EP.06 세로</strong>
     </a>
     <div data-sero-related-card></div>
   </div>
@@ -1735,8 +1738,8 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="character-gallery" id="chery-gallery"></div>
   <div class="sero-related">
     <a class="sero-episode-link" href="#episode-chery">
-      <span class="sero-episode-poster"><img src="chery_vod_1_poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
       <strong data-related-title="4"></strong>
+      <span class="sero-episode-poster"><img src="chery_vod_1_poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
     </a>
     <div data-related-previews="chery"></div>
   </div>
@@ -1798,8 +1801,8 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="character-gallery" id="jiangshi-gallery"></div>
   <div class="sero-related">
     <a class="sero-episode-link" href="#episode-jiangshi">
-      <span class="sero-episode-poster"><img src="jiangshi_vod_1_poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
       <strong data-related-title="5"></strong>
+      <span class="sero-episode-poster"><img src="jiangshi_vod_1_poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
     </a>
     
   </div>
@@ -5083,6 +5086,10 @@ function renderSeroRelated() {
   document.querySelector("[data-sero-episode-back]").textContent = (relatedLinkLabels[activeLanguage] || relatedLinkLabels.ko)[0];
   document.querySelectorAll("[data-related-title], [data-sero-episode-title]").forEach(node => {
     node.textContent = document.getElementById("episode-title-" + (node.dataset.relatedTitle || "6")).textContent;
+    if (node.closest(".sero-episode-link")) {
+      const videoLabels = {ko:"에피소드 영상",en:"Episode Video",zh:"剧集视频",ja:"エピソード動画",vi:"Video tập phim",id:"Video Episode",es:"Vídeo del episodio",fr:"Vidéo de l’épisode",de:"Episodenvideo",pt:"Vídeo do episódio"};
+      node.textContent += " · " + (videoLabels[activeLanguage] || videoLabels.ko);
+    }
   });
   document.querySelectorAll("[data-related-video], .sero-episode-links:has([data-sero-card-link])")
     .forEach(slot => {
