@@ -150,6 +150,13 @@
   margin-bottom: 0;
 }
 
+.kmon-purchase-info{margin:16px 0 0;padding:14px;text-align:start;border:1px solid #d5dce6;border-radius:10px;background:#f5f7fa;color:#34405a}
+.kmon-purchase-info h4{margin:0 0 9px;color:var(--navy);font-size:15px}
+.kmon-purchase-info dl{margin:0;font-size:13px;line-height:1.5}
+.kmon-purchase-info dt{margin-top:8px;font-weight:700;color:var(--navy)}
+.kmon-purchase-info dd{margin:2px 0 0}
+.kmon-purchase-info .kmon-purchase-signal-action{grid-template-columns:1fr;margin-top:7px}
+#kmon-purchase-signal-link{--sero-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12h5l3-6 4 12 3-6h5'/%3E%3C/svg%3E")}
 .sero-modal-notice {
   margin-top: 18px !important;
   color: #9299a8 !important;
@@ -840,6 +847,7 @@ section { padding:30px 20px; }
 .sero-episode-links a{display:grid;place-items:center;min-height:36px;padding:6px;border:1px solid #d5dce6;border-radius:8px;background:#fff;color:var(--navy);text-decoration:none;text-align:center;font-size:13px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
 .sero-episode-links[hidden]{display:none}
 .sero-episode-links a{display:flex;justify-content:center;align-items:center;gap:6px}
+.kmon-purchase-info #kmon-purchase-signal-link{padding-inline:4px 8px}
 .sero-episode-links a::before{content:"";display:block;flex:0 0 15px;width:15px;height:15px;color:inherit;background:currentColor;mask:var(--sero-link-icon) center / contain no-repeat}
 .sero-episode-links a[data-related-icon="bestiary"],.sero-episode-links a[href="#sero"]{--sero-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13'/%3E%3C/svg%3E")}
 .sero-episode-links a[data-related-icon="video"]{--sero-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='m10 9 5 3-5 3z'/%3E%3C/svg%3E")}
@@ -1443,6 +1451,16 @@ if (/Android/i.test(navigator.userAgent) &&
       </div>
 
       <p class="sero-modal-notice">카드 구매 및 정식 원본 다운로드 기능은 준비 중입니다.</p>
+      <section class="kmon-purchase-info" aria-labelledby="kmon-purchase-heading">
+        <h4 id="kmon-purchase-heading"></h4>
+        <dl>
+          <dt data-purchase-info="rarity"></dt><dd data-purchase-info="rarity-description"></dd>
+          <dt data-purchase-info="ownership"></dt><dd data-purchase-info="ownership-description"></dd>
+          <dt>KMON SIGNAL</dt>
+          <dd data-purchase-info="signal"></dd>
+          <dd class="sero-episode-links kmon-purchase-signal-action"><a id="kmon-purchase-signal-link" href="#signal">KMON SIGNAL 바로가기</a></dd>
+        </dl>
+      </section>
       <button type="button" class="sero-buy-button">Pi로 구매하기</button>
     </div>
   </div>
@@ -3833,7 +3851,7 @@ function updatePage() {
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
-  if (cardGroup || hash === "#bestiary" || hash === "#cards" || hash === "#videos") {
+  if (cardGroup || hash === "#bestiary" || hash === "#cards" || hash === "#videos" || hash === "#signal") {
     requestAnimationFrame(() => {
       const section = document.querySelector(cardGroup ? "#" + cardGroup + "-card-group" : hash);
       if (section) section.scrollIntoView({block:"start",behavior:"instant"});
@@ -4469,6 +4487,97 @@ function kmonCardNode(card){
  const name=document.createElement("h3");name.textContent=card.character;article.appendChild(name);
  const info=document.createElement("p");const rarity=document.createElement("strong");rarity.className="kmon-rarity-"+card.rarity.toLowerCase();rarity.textContent=card.rarity;info.appendChild(rarity);info.appendChild(document.createTextNode(" · "+card.power));article.appendChild(info);return article;
 }
+const kmonPurchaseInfo = {
+  "ko": [
+    "구매 전 안내",
+    "카드 등급",
+    "등급은 카드의 디자인과 능력 설정을 구분합니다. 한정 발행 수량을 의미하지 않습니다.",
+    "카드 소장",
+    "메인넷 구매 기록은 Pi 계정에 연결됩니다. 다른 기기에서도 같은 계정으로 로그인하면 원본 PNG를 다시 다운로드할 수 있습니다.",
+    "생년월일을 바탕으로 오늘·이번 주·이번 달의 시그널과 어울리는 카드를 추천합니다. 카드 구매 없이 이용할 수 있습니다."
+  ],
+  "en": [
+    "Before you buy",
+    "Card rarity",
+    "Tiers distinguish artwork and themed abilities. They do not indicate a limited print run.",
+    "Card ownership",
+    "Mainnet purchases are linked to your Pi account. Sign in with the same account on another device to download the original PNG again.",
+    "Your date of birth is used to suggest a signal and matching card for today, this week, or this month. No purchase is required."
+  ],
+  "zh": [
+    "购买前须知",
+    "卡牌稀有度",
+    "等级用于区分卡牌图案和能力设定，不代表限量发行。",
+    "卡牌收藏",
+    "主网购买记录与 Pi 账户关联。在其他设备登录同一账户即可重新下载原始 PNG。",
+    "根据出生日期推荐今日、本周或本月的信号与相应卡牌，无需购买。"
+  ],
+  "ja": [
+    "購入前のご案内",
+    "カードのレアリティ",
+    "ランクは絵柄や能力設定の違いを表します。発行数の上限を示すものではありません。",
+    "カードの所持",
+    "メインネットでの購入は Pi アカウントに紐づきます。別の端末でも同じアカウントでオリジナルの PNG を再ダウンロードできます。",
+    "生年月日をもとに、今日・今週・今月のシグナルと相性のよいカードを提案します。購入せずに利用できます。"
+  ],
+  "vi": [
+    "Trước khi mua",
+    "Độ hiếm của thẻ",
+    "Cấp độ phân biệt hình minh họa và năng lực, không biểu thị số lượng phát hành giới hạn.",
+    "Sở hữu thẻ",
+    "Thẻ mua trên Mainnet gắn với tài khoản Pi của bạn. Đăng nhập bằng cùng tài khoản trên thiết bị khác để tải lại PNG gốc.",
+    "Dựa vào ngày sinh, tính năng này gợi ý tín hiệu và thẻ phù hợp cho hôm nay, tuần này hoặc tháng này. Không cần mua thẻ."
+  ],
+  "id": [
+    "Sebelum membeli",
+    "Kelangkaan kartu",
+    "Tingkat kelangkaan membedakan ilustrasi dan kemampuan, bukan menandakan edisi terbatas.",
+    "Kepemilikan kartu",
+    "Pembelian di Mainnet terhubung ke akun Pi Anda. Masuk dengan akun yang sama di perangkat lain untuk mengunduh ulang PNG asli.",
+    "Tanggal lahir digunakan untuk menyarankan sinyal dan kartu yang cocok untuk hari ini, minggu ini, atau bulan ini. Tidak perlu membeli."
+  ],
+  "es": [
+    "Antes de comprar",
+    "Rareza de la carta",
+    "Los niveles distinguen las ilustraciones y habilidades. No indican una tirada limitada.",
+    "Propiedad de la carta",
+    "Las compras en Mainnet se vinculan a tu cuenta de Pi. Inicia sesión con la misma cuenta en otro dispositivo para volver a descargar el PNG original.",
+    "Tu fecha de nacimiento sirve para sugerir una señal y una carta para hoy, esta semana o este mes. No hace falta comprar."
+  ],
+  "fr": [
+    "Avant l’achat",
+    "Rareté de la carte",
+    "Les niveaux distinguent les illustrations et les pouvoirs. Ils n’indiquent pas un tirage limité.",
+    "Possession de la carte",
+    "Les achats sur le Mainnet sont liés à ton compte Pi. Connecte-toi au même compte sur un autre appareil pour télécharger à nouveau le PNG original.",
+    "Ta date de naissance sert à suggérer un signal et une carte pour aujourd’hui, cette semaine ou ce mois-ci. Aucun achat n’est nécessaire."
+  ],
+  "de": [
+    "Vor dem Kauf",
+    "Seltenheit der Karte",
+    "Die Stufen unterscheiden Motive und Fähigkeiten. Sie geben keine begrenzte Auflage an.",
+    "Kartenbesitz",
+    "Mainnet-Käufe sind mit deinem Pi-Konto verknüpft. Melde dich auf einem anderen Gerät mit demselben Konto an, um die Original-PNG erneut herunterzuladen.",
+    "Anhand deines Geburtsdatums werden für heute, diese Woche oder diesen Monat ein Signal und eine passende Karte vorgeschlagen. Kein Kauf nötig."
+  ],
+  "pt": [
+    "Antes de comprar",
+    "Raridade da carta",
+    "Os níveis distinguem a arte e as habilidades. Eles não indicam uma edição limitada.",
+    "Posse da carta",
+    "As compras na Mainnet ficam vinculadas à sua conta Pi. Entre com a mesma conta em outro dispositivo para baixar novamente o PNG original.",
+    "Sua data de nascimento é usada para sugerir um sinal e uma carta para hoje, esta semana ou este mês. Não é preciso comprar."
+  ]
+};
+const kmonPurchaseSignalLabels = {"ko":"KMON SIGNAL 바로가기","en":"Try KMON SIGNAL","zh":"体验 KMON SIGNAL","ja":"KMON SIGNAL を試す","vi":"Thử KMON SIGNAL","id":"Coba KMON SIGNAL","es":"Probar KMON SIGNAL","fr":"Essayer KMON SIGNAL","de":"KMON SIGNAL ausprobieren","pt":"Experimentar o KMON SIGNAL"};
+document.getElementById("kmon-purchase-signal-link").addEventListener("click", () => {
+  if (location.hash === "#signal") {
+    closeKmonCard();
+    document.getElementById("signal").scrollIntoView({block:"start"});
+  } else {
+    closeKmonCard();
+  }
+});
 function openKmonCard(card){
  if(!kmonModal)return;
  kmonSelectedCard=kmonCards.find(c=>c.id===card.id)||card;
@@ -4482,6 +4591,16 @@ function openKmonCard(card){
  content.querySelector(".sero-modal-rarity").textContent=card.rarity;
  content.querySelector(".sero-modal-rarity").className="sero-modal-rarity kmon-rarity-"+card.rarity.toLowerCase();
  content.querySelector("h3").textContent=card.power;
+ const [heading, rarity, rarityDescription, ownership, ownershipDescription, signal] =
+   kmonPurchaseInfo[activeLanguage] || kmonPurchaseInfo.ko;
+ content.querySelector("#kmon-purchase-heading").textContent = heading;
+ content.querySelector('[data-purchase-info="rarity"]').textContent = rarity + " · " + card.rarity;
+ content.querySelector('[data-purchase-info="rarity-description"]').textContent = rarityDescription;
+ content.querySelector('[data-purchase-info="ownership"]').textContent = ownership;
+ content.querySelector('[data-purchase-info="ownership-description"]').textContent = ownershipDescription;
+ content.querySelector('[data-purchase-info="signal"]').textContent = signal;
+ content.querySelector("#kmon-purchase-signal-link").textContent =
+   kmonPurchaseSignalLabels[activeLanguage] || kmonPurchaseSignalLabels.ko;
  renderRelatedNavigation(content.querySelector("#sero-card-navigation"), card.id.split("-")[0]);
  const promise=content.querySelector(":scope > p:not(.sero-modal-rarity):not(.sero-modal-notice)");if(promise)promise.textContent=card.description;
  const guide=content.querySelector(".sero-modal-guide p");if(guide)guide.textContent=card.id==="sero-legend"?(pageTranslations[activeLanguage]||pageTranslations.ko).guide[0]:kmonCardUi[activeLanguage].guide;
