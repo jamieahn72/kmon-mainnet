@@ -3645,6 +3645,7 @@ function clearPiLogin() {
   sessionStorage.removeItem("pi_username");
   sessionStorage.removeItem("pi_login_state");
   updatePiLoginButton(null);
+  document.getElementById("kmon-owned-list")?.replaceChildren();
 }
 
 if (piLoginButton) {
@@ -4280,7 +4281,7 @@ function openKmonCard(card){
    const buyButton=content.querySelector(".sero-buy-button");
    if(buyButton)buyButton.insertAdjacentElement("afterend",download);
  }
- download.hidden=true;download.style.display="none";download.disabled=false;content.querySelector("#kmon-download-options")?.remove();
+ download.hidden=true;download.style.display="none";download.disabled=false;content.querySelector(".kmon-download-options")?.remove();
  download.textContent=({ko:"카드 다운로드",en:"Download card",zh:"下载卡片",ja:"カードをダウンロード",vi:"Tải thẻ",id:"Unduh kartu",es:"Descargar carta",fr:"Télécharger la carte",de:"Karte herunterladen",pt:"Baixar carta"})[activeLanguage]||"Download card";
  download.onclick=()=>kmonDownloadMainnetCard(card.id,download);
  // KP is available for NORMAL cards only.
@@ -4363,10 +4364,10 @@ async function kmonPaymentRequest(path, paymentId, txid, token = sessionStorage.
   return result;
 }
 function kmonDownloadOptions(cardId,button,kp){
-    let box=button.parentElement.querySelector("#kmon-download-options");
+    let box=button.parentElement.querySelector(".kmon-download-options");
     if(!box){
       box=document.createElement("div");
-      box.id="kmon-download-options";
+      box.className="kmon-download-options";
       box.style.cssText="margin-top:6px;text-align:center;";
       button.insertAdjacentElement("afterend",box);
     }
@@ -4383,7 +4384,9 @@ async function kmonDownloadMainnetCard(cardId,button,kp=false,copyOnly=false) {
   const token=sessionStorage.getItem("pi_access_token");
   if(!token){alert(kmonLocalizedNotice("먼저 Pi 로그인을 해 주세요."));return;}
   if(button.disabled)return;
-  const current=()=>kmonSelectedCard?.id===cardId&&sessionStorage.getItem("pi_access_token")===token;
+  const ownedRow = button.closest(".kmon-owned-row");
+  const current = () => sessionStorage.getItem("pi_access_token") === token &&
+    (ownedRow ? button.isConnected && ownedRow.dataset.cardId === cardId : kmonSelectedCard?.id === cardId);
   button.disabled=true;
   const original=button.textContent;
   button.textContent=kmonLocalizedNotice("구매 확인 및 다운로드 준비 중...");
@@ -4529,6 +4532,7 @@ async function kmonLoadOwnedCards(){
   const response=await fetch(KMON_PAYMENT_SERVER+"/api/my-cards",{headers:{"Authorization":"Bearer "+token},cache:"no-store"});
   const result=await response.json().catch(()=>({}));
   if(!response.ok||result.success===false)throw new Error(result.error||kmonOwnedText().listError);
+  if(sessionStorage.getItem("pi_access_token")!==token)return;
   const owned=Array.isArray(result.cards)?result.cards:[];
   list.replaceChildren();
   if(!owned.length){list.textContent=kmonOwnedText().empty;return;}
@@ -4544,7 +4548,7 @@ async function kmonLoadOwnedCards(){
    row.append(label,download);list.appendChild(row);
   }
   if(!list.childElementCount)list.textContent=kmonOwnedText().none;
- }catch(error){console.error("KMON owned cards",error);list.textContent=kmonOwnedText().failure+": "+(error?.message||kmonOwnedText().unknown);}
+ }catch(error){console.error("KMON owned cards",error);if(sessionStorage.getItem("pi_access_token")!==token)return;list.textContent=kmonOwnedText().failure+": "+(error?.message||kmonOwnedText().unknown);}
  finally{if(button)button.disabled=false;}
 }
 async function kmonDownloadOwnedCard(cardId,button){return kmonDownloadMainnetCard(cardId,button);}
