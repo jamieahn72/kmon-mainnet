@@ -4339,7 +4339,25 @@ async function verifyPiToken(token) {
     throw new Error("Pi 인증에 실패했습니다.");
   }
 
-  return await response.json();
+  const user = await response.json();
+  if (user?.username) registerMainnetKPAccount(token, user.username);
+  return user;
+}
+
+function registerMainnetKPAccount(token, username) {
+  const registrationKey = "kmon_mainnet_kp_registered";
+  if (sessionStorage.getItem(registrationKey) === username) return;
+  sessionStorage.setItem(registrationKey, username);
+  void fetch("https://kmon-points-mainnet.jamieahn72.workers.dev/me", {
+    cache: "no-store",
+    headers: { Authorization: `Bearer ${token}` }
+  }).then(response => {
+    if (!response.ok) throw new Error("KP registration failed");
+  }).catch(() => {
+    if (sessionStorage.getItem(registrationKey) === username) {
+      sessionStorage.removeItem(registrationKey);
+    }
+  });
 }
 
 (async function initializePiLogin() {
