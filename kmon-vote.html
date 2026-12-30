@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kmon 캐릭터 투표</title>
+<style>
+:root{font-family:Arial,"Noto Sans KR",sans-serif;color:#5276A5;background:#F7F2E9;--blue:#5276A5;--orange:#E58A32;--line:#e5dccd;--ink:#202b4b}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F2E9;padding:16px 16px calc(24px + env(safe-area-inset-bottom));line-height:1.4}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.back{display:inline-flex;gap:6px;align-items:center;padding:9px 12px;border:2px solid var(--orange);border-radius:9px;background:#fff;color:var(--blue);text-decoration:none;font-size:13px;font-weight:700}
+.brand{font-size:13px;font-weight:800;white-space:nowrap}
+.hero{text-align:center;margin:24px 0 16px}
+.hero h1{margin:0;color:var(--orange);font-size:clamp(29px,7vw,43px);letter-spacing:-1px;line-height:1.04}
+.hero h2{margin:7px 0;font-size:clamp(16px,4vw,22px);color:#202B4B}
+.hero p{margin:4px 0 0;color:#596d86;font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 5px 16px #3b315108}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px;text-align:center}
+.stat{display:grid;grid-template-rows:1fr auto;align-items:end;padding:4px 3px;border-right:1px solid var(--line);min-width:0}
+.stat:last-child{border:0}
+.stat > span{font-size:11px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.stat strong{display:flex;align-items:center;justify-content:center;gap:5px;min-height:24px;margin-top:3px;color:#737D91;font-size:clamp(11px,3.3vw,16px);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.new{width:100%;background:var(--orange);border:0;color:#fff;border-radius:10px;min-height:45px;padding:10px;font-weight:700;font-size:14px}
+.note{text-align:center;font-size:11px;color:#64758a;margin:12px 8px 0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.hero h1{font-weight:800}
+.vote-panel{margin-top:16px}
+.kp-icon{height:24px;width:24px;flex:none;vertical-align:middle}
+.section-heading{margin:0 0 9px;font-size:17px;color:var(--ink)}
+.board{gap:8px}
+.character{min-width:0}
+.character button{display:grid;grid-template-rows:auto auto;width:100%;padding:0;min-height:44px;overflow:hidden;border:1px solid #385b86;border-radius:9px;background:var(--blue);color:#fff;text-align:center}
+.character button:hover{outline:2px solid var(--orange);outline-offset:2px}
+.character button:focus-visible{outline-offset:2px}
+.character .art{width:100%;aspect-ratio:1;overflow:hidden;background:#faf8f4}
+.character img{display:block;width:100%;height:100%;object-fit:cover}
+.character .name{display:block;min-width:0;min-height:24px;padding:3px 2px;font-size:clamp(11px,2.8vw,14px);font-weight:700;line-height:18px}
+.character .name,.rank-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.character .name.long-name{font-size:clamp(9px,2.7vw,13px);letter-spacing:-.045em}
+.ranking{scroll-margin-top:12px;margin:0 0 15px;padding:9px 10px 6px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.guide-open{min-height:44px;padding:8px;border:0;background:none;color:var(--blue);font-size:13px;font-weight:700}
+.guide-open:hover{text-decoration:underline;text-underline-offset:3px}
+.guide-dialog{max-height:85vh;overflow:auto}
+.guide-dialog h2{margin:0 0 14px;color:var(--blue);font-size:20px}
+.guide-dialog h3{margin:0 0 4px;color:var(--blue);font-size:15px}
+.guide-dialog .guide-section{margin:0 0 14px}
+.guide-dialog p{margin:0;color:#555;font-size:13px;line-height:1.6}
+.guide-dialog .guide-note{margin:0 0 13px;padding-top:9px;border-top:1px solid var(--line);font-size:12px}
+.rank-switch{display:flex;gap:4px;flex-wrap:wrap}
+.rank-switch button{padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--blue);font-size:11px;font-weight:700}
+.rank-switch button[aria-pressed="true"]{color:#fff;background:var(--blue);border-color:var(--blue)}
+.rank-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rank-title h2{font-size:16px;margin:0;color:var(--ink)}
+.rank-status{margin:5px 0 0;font-size:11px;font-weight:400}
+.ranking ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:8px 0 0;gap:6px;list-style:none}
+.ranking li{display:flex;align-items:center;gap:5px;padding:6px;background:#f7f2e9;border:1px solid var(--line);border-radius:7px;color:var(--blue);font-size:13px}
+.ranking li.rank-entry{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,auto);align-content:center;justify-items:center;gap:2px;text-align:center;padding:11px 3px 5px}
+.rank-entry .rank{position:absolute;inset-block-start:11px;inset-inline-start:3px;font-size:10px;padding:0}
+.rank-entry img{display:block;width:clamp(38px,11vw,44px);height:auto;aspect-ratio:1;margin-bottom:2px;border-radius:5px;object-fit:cover}
+.rank-name,.rank-total{min-width:0;max-width:100%}
+.rank-name{font-size:13px;font-weight:600}
+.rank-name.long-name{letter-spacing:-.065em}
+.rank-total{overflow-wrap:anywhere}
+.rank{font-size:12px;font-weight:700;padding:0 2px}
+.rank-empty{font-weight:400}
+.vote-dialog{width:min(90%,420px);border:0;border-radius:20px;padding:20px;background:#fff;color:var(--blue)}
+.vote-dialog::backdrop{background:#0006}
+.dialog-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.dialog-head img{width:64px;height:64px;border-radius:9px;object-fit:cover;border:1px solid var(--line)}
+.dialog-head h2{margin:0;color:var(--ink);font-size:20px}
+.dialog-head p{margin:3px 0 0;font-size:13px}
+.dialog-body label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+.dialog-body input{width:100%;min-height:43px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--ink);background:#fff;font:inherit}
+.dialog-body .explain{font-size:13px;margin:10px 0;line-height:1.5}
+.dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dialog-actions .back{justify-content:center}
+.new:disabled{opacity:.55;cursor:default}
+@media(max-width:360px){body{padding:12px}.panel{padding:12px}.board{gap:6px}.hero{margin-top:18px}.top .brand{font-size:11px}.back{font-size:12px;padding:8px}}
+</style>
+</head>
+<body>
+<main class="wrap" id="vote-view">
+  <div class="top">
+    <a class="back" href="./attendance.html" data-copy="back">← 출석으로 돌아가기</a>
+    <button type="button" class="brand guide-open" id="guide-open" aria-haspopup="dialog" aria-controls="vote-guide" data-copy="guide">안내</button>
+  </div>
+  <header class="hero">
+    <h1>KMON VOTE</h1>
+    <h2 data-copy="title">캐릭터 투표</h2>
+    <p data-copy="prompt">응원할 캐릭터를 골라 주세요.</p>
+  </header>
+  <section class="panel vote-panel" aria-labelledby="choices">
+    <div class="stats">
+      <div class="stat"><span data-copy="balance">내 KP</span><strong><svg class="kp-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3L58 18V46L32 61L6 46V18Z" fill="#E58A32"/><text x="32" y="45" text-anchor="middle" font-size="38" font-weight="bold" fill="white">K</text></svg> <span id="kp-balance">—</span></strong></div>
+      <div class="stat"><span data-copy="deadline">마감 (UTC)</span><strong data-copy="monday">월요일 00:00</strong></div>
+      <div class="stat"><span data-copy="unit">1표</span><strong>1 KP</strong></div>
+    </div>
+    <section class="ranking" id="rankings" aria-labelledby="ranking-title">
+      <div class="rank-title">
+        <h2 id="ranking-title" data-copy="ranking">투표 순위</h2>
+        <div class="rank-switch" aria-label="순위 기간" data-copy-label="period">
+          <button type="button" data-ranking="current" aria-pressed="true" aria-controls="current-ranking" data-copy="current">이번 주</button>
+          <button type="button" data-ranking="previous" aria-pressed="false" aria-controls="previous-ranking" data-copy="previous">지난주 TOP 3</button>
+        </div>
+      </div>
+      <div id="current-ranking">
+        <ol aria-label="이번 주 1위부터 3위" data-copy-label="currentTop">
+          <li><span class="rank" aria-hidden="true">1</span><span class="rank-empty">—</span></li>
+          <li><span class="rank" aria-hidden="true">2</span><span class="rank-empty">—</span></li>
+          <li><span class="rank" aria-hidden="true">3</span><span class="rank-empty">—</span></li>
+        </ol>
+        <p class="rank-status" data-copy="loading">득표를 불러오고 있어요.</p>
+      </div>
+      <div id="previous-ranking" hidden>
+        <ol aria-label="지난주 1위부터 3위" data-copy-label="previousTop">
+          <li><span class="rank" aria-hidden="true">1</span><span class="rank-empty">—</span></li>
+          <li><span class="rank" aria-hidden="true">2</span><span class="rank-empty">—</span></li>
+          <li><span class="rank" aria-hidden="true">3</span><span class="rank-empty">—</span></li>
+        </ol>
+        <p class="rank-status" data-copy="loading">득표를 불러오고 있어요.</p>
+      </div>
+    </section>
+    <h2 class="section-heading" id="choices" data-copy="choices">이번 주 투표</h2>
+    <p class="rank-status" id="vote-status" role="status"></p>
+    <div class="board" id="characters"></div>
+  </section>
+</main>
+<dialog class="vote-dialog guide-dialog" id="vote-guide" aria-labelledby="guide-title">
+  <h2 id="guide-title" data-copy="guideTitle">캐릭터 투표 안내</h2>
+  <section class="guide-section" aria-labelledby="guide-how">
+    <h3 id="guide-how" data-copy="how">투표 방법</h3>
+    <p data-copy="howText">응원할 캐릭터를 선택하고 표 수를 입력하세요. 1 KP로 1표를 보낼 수 있으며, 투표를 확정하면 사용한 KP가 잔액에서 차감됩니다.</p>
+  </section>
+  <section class="guide-section" aria-labelledby="guide-rank">
+    <h3 id="guide-rank" data-copy="counting">순위 집계</h3>
+    <p data-copy="countText">이번 주에 확정된 표를 캐릭터별로 합산해 득표가 많은 순서대로 표시합니다. 득표 수가 같으면 공동 순위입니다.</p>
+  </section>
+  <section class="guide-section" aria-labelledby="guide-close-time">
+    <h3 id="guide-close-time" data-copy="weekly">주간 마감</h3>
+    <p data-copy="weeklyText">매주 월요일 00:00 UTC에 마감합니다. 확정 순위는 ‘지난주 TOP 3’에서 확인할 수 있고, 사용하지 않은 KP는 다음 주에도 사용할 수 있습니다.</p>
+  </section>
+  
+  <form method="dialog"><button class="new" type="submit" autofocus data-copy="ok">확인</button></form>
+</dialog>
+<dialog class="vote-dialog" id="ballot" aria-labelledby="dialog-title">
+  <div class="dialog-head">
+    <img id="dialog-art" width="74" height="74" alt="">
+    <div><h2 id="dialog-title"></h2><p data-copy="rate">1 KP = 1표</p></div>
+  </div>
+  <form method="dialog" class="dialog-body">
+    <label for="quantity" data-copy="quantity">투표할 표 수</label>
+    <input type="number" inputmode="numeric" min="1" step="1" id="quantity">
+    <p class="explain" id="vote-cost" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button class="back" type="submit" id="vote-cancel" value="cancel" formnovalidate data-copy="close">닫기</button>
+      <button class="new" type="button" id="vote-confirm" disabled>투표 확정</button>
+    </div>
+  </form>
+</dialog>
+<script>
+const voteCharacters = [{"id":"sero","ko":"세로","en":"Sero","image":"vote-media/thumb-sero_thumbnail_1-256.webp"},{"id":"chesy","ko":"체시","en":"Chesy","image":"vote-media/thumb-chesy_thumbnail_1-256.webp"},{"id":"chery","ko":"체리","en":"Chery","image":"vote-media/thumb-chery_thumbnail_1-256.webp"},{"id":"chemi","ko":"체미","en":"Chemi","image":"vote-media/thumb-chemi_thumbnail_1-256.webp"},{"id":"dumboo","ko":"덤부","en":"Dumboo","image":"vote-media/thumb-dumboo_thumbnail_1-256.webp"},{"id":"ddboaq","ko":"뚱보아귀","en":"Hungry Monster","image":"vote-media/thumb-ddboaq_thumbnail_1-256.webp"},{"id":"water_ghost","ko":"물귀신","en":"Water Ghost","image":"vote-media/thumb-water_ghost_thumbnail_1-256.webp"},{"id":"dong_girl","ko":"동녀","en":"Ghost of a Little Girl","image":"vote-media/thumb-dong_girl_thumbnail_1-256.webp"},{"id":"egg","ko":"달걀귀신","en":"Egg Ghost","image":"vote-media/thumb-egg_1_updated-256.webp"},{"id":"bbeaq","ko":"빼빼아귀","en":"Skinny Hungry Monster","image":"vote-media/thumb-bbeaq_thumbnail_1-256.webp"},{"id":"dong_boy","ko":"동자","en":"Ghost of a Little Boy","image":"vote-media/thumb-dong_boy_thumbnail_1-256.webp"},{"id":"geuseundae","ko":"그슨대","en":"Geusundae","image":"vote-media/thumb-geuseundae_thumbnail_1-256.webp"},{"id":"dokkaebi","ko":"도깨비","en":"Dokkaebi","image":"vote-media/thumb-dokkaebi_thumbnail_1-256.webp"},{"id":"gumiho","ko":"구미호","en":"Gumiho","image":"vote-media/thumb-gumiho_thumbnail_1-256.webp"},{"id":"jiangshi","ko":"강시","en":"Jiangshi","image":"vote-media/thumb-Jiangshi_thumbnail_1-256.webp"},{"id":"dracula","ko":"드라큘라","en":"Dracula","image":"vote-media/thumb-dracula_thumbnail_1-256.webp"},{"id":"frankenstein","ko":"프랑켄슈타인","en":"Frankenstein","image":"vote-media/thumb-frankenstein_thumbnail_1-256.webp"},{"id":"oni","ko":"오니","en":"Oni","image":"vote-media/thumb-oni_thumbnail_1-256.webp"}];
+const $ = id => document.getElementById(id);
+const ballot = $("ballot");
+const quantity = $("quantity");
+const confirm = $("vote-confirm");
+const voteCost = $("vote-cost");
+const voteStatus = $("vote-status");
+const token = sessionStorage.getItem("pi_access_token");
+const voteEndpoint = "https://kmon-points-mainnet.jamieahn72.workers.dev/vote";
+const voteCopy = {
+  "ko": {"back":"← 출석으로 돌아가기","guide":"안내","title":"캐릭터 투표","prompt":"응원할 캐릭터를 골라 주세요.","balance":"내 KP","deadline":"마감 (UTC)","monday":"월요일 00:00","unit":"1표","ranking":"투표 순위","period":"순위 기간","current":"이번 주","previous":"지난주 TOP 3","currentTop":"이번 주 1위부터 3위","previousTop":"지난주 1위부터 3위","loading":"득표를 불러오고 있어요.","choices":"이번 주 투표","guideTitle":"캐릭터 투표 안내","how":"투표 방법","howText":"응원할 캐릭터를 선택하고 표 수를 입력하세요. 1 KP로 1표를 보낼 수 있으며, 투표를 확정하면 사용한 KP가 잔액에서 차감됩니다.","counting":"순위 집계","countText":"이번 주에 확정된 표를 캐릭터별로 합산해 득표가 많은 순서대로 표시합니다. 득표 수가 같으면 공동 순위입니다.","weekly":"주간 마감","weeklyText":"매주 월요일 00:00 UTC에 마감합니다. 확정 순위는 ‘지난주 TOP 3’에서 확인할 수 있고, 사용하지 않은 KP는 다음 주에도 사용할 수 있습니다.","ok":"확인","rate":"1 KP = 1표","quantity":"투표할 표 수","close":"닫기","confirm":"투표 확정","empty":"집계된 표가 없어요.","signIn":"투표하려면 출석 화면에서 Pi 계정으로 로그인하세요.","pending":"확인되지 않은 투표가 있어요. 카드를 눌러 그 투표부터 다시 확인하세요.","signAgain":"출석 화면에서 다시 로그인하세요.","loadError":"투표 정보를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.","choose":"{name}에게 투표","retry":"다시 확인","checking":"이전에 확정한 요청의 처리 결과를 다시 확인합니다.","cost":"{count} KP 사용 · 투표 후 {balance} KP","held":"보유 {balance} KP","sending":"투표를 확인하고 있어요.","sent":"{name}에게 {count}표를 보냈어요.","round":"투표 기간이 바뀌었어요. 새 회차에 투표해 주세요.","insufficient":"KP가 부족해요.","bad":"투표 요청을 다시 확인해 주세요.","unknown":"처리 여부를 확인하지 못했어요. ‘다시 확인’을 누르면 같은 요청을 확인해요.","votes":"{count}표"},
+  "en": {"back":"← Back to check-in","guide":"Guide","title":"Character vote","prompt":"Choose a character to support.","balance":"My KP","deadline":"Closes (UTC)","monday":"Mon 00:00","unit":"Per vote","ranking":"Rankings","period":"Ranking period","current":"This week","previous":"Last week’s top 3","currentTop":"This week’s top 3","previousTop":"Last week’s top 3","loading":"Loading votes…","choices":"Vote this week","guideTitle":"Character voting guide","how":"How to vote","howText":"Choose a character and enter the number of votes. Each vote costs 1 KP. Confirming deducts the KP from your balance.","counting":"Rankings","countText":"Confirmed votes for the week are added up for each character. Characters with the same number of votes share a rank.","weekly":"Weekly cutoff","weeklyText":"Voting closes every Monday at 00:00 UTC. See final results under Last week’s top 3. Unused KP carry over.","ok":"OK","rate":"1 KP = 1 vote","quantity":"Number of votes","close":"Close","confirm":"Confirm vote","empty":"No votes counted yet.","signIn":"Sign in with Pi on the check-in page to vote.","pending":"A vote is still unconfirmed. Select a card to check that vote first.","signAgain":"Sign in again on the check-in page.","loadError":"Couldn’t load voting data. Please refresh in a moment.","choose":"Vote for {name}","retry":"Check again","checking":"Check the result of the vote you previously confirmed.","cost":"Use {count} KP · {balance} KP remaining","held":"Balance: {balance} KP","sending":"Checking your vote…","sent":"You cast {count} vote(s) for {name}.","round":"The voting period has changed. Please vote in the new round.","insufficient":"You don’t have enough KP.","bad":"Review your vote and try again.","unknown":"Couldn’t check whether your vote went through. Check again to retry the same request.","votes":"{count} vote(s)"},
+  "zh": {"back":"← 返回签到","guide":"说明","title":"角色投票","prompt":"请选择你想支持的角色。","balance":"我的 KP","deadline":"截止 (UTC)","monday":"周一 00:00","unit":"每票","ranking":"投票排名","period":"排名时段","current":"本周","previous":"上周前三名","currentTop":"本周前三名","previousTop":"上周前三名","loading":"正在加载票数…","choices":"本周投票","guideTitle":"角色投票说明","how":"投票方法","howText":"选择角色并输入票数。每票需要 1 KP，确认后会从余额中扣除相应 KP。","counting":"排名统计","countText":"按角色汇总本周已确认的票数，并按票数从高到低排名。票数相同则并列。","weekly":"每周截止","weeklyText":"每周一 00:00 UTC 截止。最终结果可在「上周前三名」查看，未使用的 KP 可留到下周。","ok":"确定","rate":"1 KP = 1 票","quantity":"投票数量","close":"关闭","confirm":"确认投票","empty":"暂无投票数据。","signIn":"请先在签到页使用 Pi 账号登录。","pending":"有一笔投票尚未确认。点选卡片后请先重新确认。","signAgain":"请在签到页重新登录。","loadError":"无法加载投票信息，请稍后刷新。","choose":"为 {name} 投票","retry":"重新确认","checking":"重新查询之前已确认的投票结果。","cost":"使用 {count} KP · 剩余 {balance} KP","held":"余额：{balance} KP","sending":"正在确认投票…","sent":"已为 {name} 投出 {count} 票。","round":"投票期已变更，请在新一轮投票。","insufficient":"KP 余额不足。","bad":"请检查投票请求后重试。","unknown":"暂时无法确认投票结果。点击「重新确认」可重试同一请求。","votes":"{count} 票"},
+  "ja": {"back":"← 出席に戻る","guide":"案内","title":"キャラクター投票","prompt":"応援したいキャラクターを選んでください。","balance":"保有 KP","deadline":"締切 (UTC)","monday":"月曜 00:00","unit":"1票あたり","ranking":"投票順位","period":"集計期間","current":"今週","previous":"先週のトップ3","currentTop":"今週のトップ3","previousTop":"先週のトップ3","loading":"得票数を読み込み中…","choices":"今週の投票","guideTitle":"キャラクター投票の案内","how":"投票方法","howText":"応援するキャラクターを選び、票数を入力してください。1票につき1 KPを使い、投票を確定すると残高から差し引かれます。","counting":"順位の集計","countText":"今週確定した票をキャラクターごとに集計し、得票数の多い順に表示します。同票は同順位です。","weekly":"毎週の締切","weeklyText":"毎週月曜日00:00 UTCに締め切ります。確定順位は「先週のトップ3」で確認できます。未使用のKPは翌週も使えます。","ok":"OK","rate":"1 KP = 1票","quantity":"投票する票数","close":"閉じる","confirm":"投票を確定","empty":"集計された票はまだありません。","signIn":"出席画面でPiアカウントにログインしてから投票してください。","pending":"未確認の投票があります。カードを選び、先にその投票を確認してください。","signAgain":"出席画面で再ログインしてください。","loadError":"投票情報を読み込めませんでした。少し待ってから再読み込みしてください。","choose":"{name}に投票","retry":"再確認","checking":"前回確定した投票の結果を再確認します。","cost":"{count} KPを使用 · 残り{balance} KP","held":"残高：{balance} KP","sending":"投票を確認中…","sent":"{name}に{count}票を投じました。","round":"投票期間が切り替わりました。新しい期間で投票してください。","insufficient":"KPが不足しています。","bad":"投票内容を確認して、もう一度お試しください。","unknown":"投票結果を確認できませんでした。「再確認」で同じ投票を確認できます。","votes":"{count}票"},
+  "vi": {"back":"← Về trang điểm danh","guide":"Hướng dẫn","title":"Bình chọn nhân vật","prompt":"Chọn nhân vật bạn muốn ủng hộ.","balance":"KP của bạn","deadline":"Hạn chót (UTC)","monday":"Thứ Hai 00:00","unit":"Mỗi phiếu","ranking":"Xếp hạng","period":"Kỳ xếp hạng","current":"Tuần này","previous":"Top 3 tuần trước","currentTop":"Top 3 tuần này","previousTop":"Top 3 tuần trước","loading":"Đang tải số phiếu…","choices":"Bình chọn tuần này","guideTitle":"Hướng dẫn bình chọn","how":"Cách bình chọn","howText":"Chọn nhân vật và nhập số phiếu. Mỗi phiếu cần 1 KP. Khi xác nhận, KP sẽ được trừ khỏi số dư.","counting":"Cách xếp hạng","countText":"Phiếu đã xác nhận trong tuần được cộng theo từng nhân vật. Nhân vật có cùng số phiếu được xếp đồng hạng.","weekly":"Hạn chót hằng tuần","weeklyText":"Bình chọn kết thúc vào 00:00 UTC thứ Hai. Kết quả nằm trong Top 3 tuần trước. KP chưa dùng được giữ sang tuần sau.","ok":"OK","rate":"1 KP = 1 phiếu","quantity":"Số phiếu","close":"Đóng","confirm":"Xác nhận bình chọn","empty":"Chưa có phiếu nào.","signIn":"Đăng nhập bằng Pi trên trang điểm danh để bình chọn.","pending":"Có phiếu chưa được xác nhận. Hãy chọn thẻ để kiểm tra phiếu đó trước.","signAgain":"Vui lòng đăng nhập lại trên trang điểm danh.","loadError":"Không tải được thông tin bình chọn. Vui lòng tải lại sau ít phút.","choose":"Bình chọn cho {name}","retry":"Kiểm tra lại","checking":"Kiểm tra kết quả của lần bình chọn đã xác nhận trước đó.","cost":"Dùng {count} KP · còn {balance} KP","held":"Số dư: {balance} KP","sending":"Đang kiểm tra phiếu…","sent":"Bạn đã bình chọn {count} phiếu cho {name}.","round":"Đã sang kỳ bình chọn mới. Hãy bình chọn trong kỳ mới.","insufficient":"Bạn không có đủ KP.","bad":"Hãy kiểm tra lại phiếu của bạn.","unknown":"Không xác nhận được kết quả. Chọn Kiểm tra lại để gửi lại cùng yêu cầu.","votes":"{count} phiếu"},
+  "id": {"back":"← Kembali ke presensi","guide":"Panduan","title":"Voting karakter","prompt":"Pilih karakter yang ingin kamu dukung.","balance":"KP saya","deadline":"Batas waktu (UTC)","monday":"Senin 00:00","unit":"Per suara","ranking":"Peringkat","period":"Periode peringkat","current":"Minggu ini","previous":"Tiga besar minggu lalu","currentTop":"Tiga besar minggu ini","previousTop":"Tiga besar minggu lalu","loading":"Memuat jumlah suara…","choices":"Beri suara minggu ini","guideTitle":"Panduan voting karakter","how":"Cara memberi suara","howText":"Pilih karakter dan masukkan jumlah suara. Setiap suara memakai 1 KP. Setelah dikonfirmasi, KP akan dikurangi dari saldo.","counting":"Penghitungan peringkat","countText":"Suara yang dikonfirmasi minggu ini dijumlahkan untuk setiap karakter. Jumlah suara yang sama mendapat peringkat yang sama.","weekly":"Batas waktu mingguan","weeklyText":"Voting ditutup setiap Senin pukul 00:00 UTC. Lihat hasil akhir di Tiga besar minggu lalu. KP yang belum dipakai bisa digunakan minggu berikutnya.","ok":"OK","rate":"1 KP = 1 suara","quantity":"Jumlah suara","close":"Tutup","confirm":"Konfirmasi suara","empty":"Belum ada suara yang dihitung.","signIn":"Masuk dengan Pi di halaman presensi untuk memberi suara.","pending":"Ada suara yang belum terkonfirmasi. Pilih kartu untuk memeriksa suara itu dahulu.","signAgain":"Masuk kembali melalui halaman presensi.","loadError":"Informasi voting gagal dimuat. Muat ulang sebentar lagi.","choose":"Beri suara untuk {name}","retry":"Periksa lagi","checking":"Periksa hasil suara yang sebelumnya kamu konfirmasi.","cost":"Gunakan {count} KP · sisa {balance} KP","held":"Saldo: {balance} KP","sending":"Memeriksa suara…","sent":"Kamu memberikan {count} suara untuk {name}.","round":"Periode voting sudah berubah. Beri suara dalam putaran baru.","insufficient":"KP kamu tidak cukup.","bad":"Periksa pilihanmu dan coba lagi.","unknown":"Hasil belum bisa dipastikan. Pilih Periksa lagi untuk memeriksa permintaan yang sama.","votes":"{count} suara"},
+  "es": {"back":"← Volver al registro","guide":"Guía","title":"Votación de personajes","prompt":"Elige al personaje que quieres apoyar.","balance":"Mis KP","deadline":"Cierre (UTC)","monday":"Lun 00:00","unit":"Por voto","ranking":"Clasificación","period":"Periodo de clasificación","current":"Esta semana","previous":"Top 3 anterior","currentTop":"Top 3 de esta semana","previousTop":"Top 3 de la semana pasada","loading":"Cargando votos…","choices":"Vota esta semana","guideTitle":"Guía de votación","how":"Cómo votar","howText":"Elige un personaje e indica cuántos votos quieres darle. Cada voto cuesta 1 KP. Al confirmar, se descontarán los KP de tu saldo.","counting":"Cómo se cuentan los votos","countText":"Los votos confirmados de la semana se suman por personaje. Si hay empate, los personajes comparten el puesto.","weekly":"Cierre semanal","weeklyText":"La votación cierra cada lunes a las 00:00 UTC. Consulta el resultado en Top 3 anterior. Los KP sin usar se guardan para la próxima semana.","ok":"Aceptar","rate":"1 KP = 1 voto","quantity":"Número de votos","close":"Cerrar","confirm":"Confirmar voto","empty":"Aún no hay votos contabilizados.","signIn":"Inicia sesión con Pi en la página de registro para votar.","pending":"Queda un voto sin confirmar. Elige una carta para comprobar primero ese voto.","signAgain":"Vuelve a iniciar sesión en la página de registro.","loadError":"No se pudo cargar la votación. Actualiza la página en un momento.","choose":"Votar por {name}","retry":"Comprobar de nuevo","checking":"Comprueba el resultado del voto que confirmaste antes.","cost":"Gastas {count} KP · te quedan {balance} KP","held":"Saldo: {balance} KP","sending":"Comprobando tu voto…","sent":"Has dado {count} voto(s) a {name}.","round":"El periodo de votación ha cambiado. Vota en la nueva ronda.","insufficient":"No tienes suficientes KP.","bad":"Revisa tu voto e inténtalo de nuevo.","unknown":"No se pudo confirmar el resultado. Pulsa Comprobar de nuevo para repetir la misma solicitud.","votes":"{count} voto(s)"},
+  "fr": {"back":"← Retour à la présence","guide":"Guide","title":"Vote des personnages","prompt":"Choisissez le personnage à soutenir.","balance":"Mes KP","deadline":"Clôture (UTC)","monday":"Lun. 00:00","unit":"Par vote","ranking":"Classement","period":"Période du classement","current":"Cette semaine","previous":"Top 3 précédent","currentTop":"Top 3 de cette semaine","previousTop":"Top 3 de la semaine précédente","loading":"Chargement des votes…","choices":"Votez cette semaine","guideTitle":"Guide du vote","how":"Comment voter","howText":"Choisissez un personnage et indiquez le nombre de votes. Chaque vote coûte 1 KP. Après confirmation, les KP sont déduits de votre solde.","counting":"Calcul du classement","countText":"Les votes confirmés durant la semaine sont additionnés par personnage. À égalité de votes, les personnages partagent le même rang.","weekly":"Clôture hebdomadaire","weeklyText":"Le vote se termine chaque lundi à 00:00 UTC. Le classement final figure dans Top 3 précédent. Les KP inutilisés restent disponibles.","ok":"OK","rate":"1 KP = 1 vote","quantity":"Nombre de votes","close":"Fermer","confirm":"Confirmer le vote","empty":"Aucun vote comptabilisé.","signIn":"Connectez-vous avec Pi sur la page de présence pour voter.","pending":"Un vote reste à confirmer. Sélectionnez une carte pour le vérifier d’abord.","signAgain":"Reconnectez-vous sur la page de présence.","loadError":"Le vote n’a pas pu être chargé. Réactualisez la page dans un instant.","choose":"Voter pour {name}","retry":"Vérifier à nouveau","checking":"Vérifiez le résultat du vote que vous avez déjà confirmé.","cost":"{count} KP utilisés · {balance} KP restants","held":"Solde : {balance} KP","sending":"Vérification de votre vote…","sent":"Vous avez donné {count} vote(s) à {name}.","round":"La période a changé. Votez lors de la nouvelle manche.","insufficient":"Vous n’avez pas assez de KP.","bad":"Vérifiez votre vote et réessayez.","unknown":"Le résultat n’a pas pu être confirmé. Sélectionnez Vérifier à nouveau pour reprendre la même demande.","votes":"{count} vote(s)"},
+  "de": {"back":"← Zurück zum Check-in","guide":"Anleitung","title":"Charakterwahl","prompt":"Wähle den Charakter, den du unterstützen möchtest.","balance":"Meine KP","deadline":"Ende (UTC)","monday":"Mo. 00:00","unit":"Pro Stimme","ranking":"Rangliste","period":"Ranglistenzeitraum","current":"Diese Woche","previous":"Top 3 der Vorwoche","currentTop":"Top 3 dieser Woche","previousTop":"Top 3 der Vorwoche","loading":"Stimmen werden geladen…","choices":"Diese Woche abstimmen","guideTitle":"Anleitung zur Charakterwahl","how":"So stimmst du ab","howText":"Wähle einen Charakter und gib die Anzahl der Stimmen ein. Eine Stimme kostet 1 KP. Nach der Bestätigung werden die KP abgezogen.","counting":"So entsteht die Rangliste","countText":"Bestätigte Stimmen der Woche werden je Charakter addiert. Bei gleicher Stimmenzahl teilen sich die Charaktere den Rang.","weekly":"Wöchentliches Ende","weeklyText":"Die Abstimmung endet montags um 00:00 UTC. Das Endergebnis steht unter Top 3 der Vorwoche. Ungenutzte KP bleiben erhalten.","ok":"OK","rate":"1 KP = 1 Stimme","quantity":"Anzahl der Stimmen","close":"Schließen","confirm":"Stimme bestätigen","empty":"Noch keine Stimmen gezählt.","signIn":"Melde dich auf der Check-in-Seite mit Pi an, um abzustimmen.","pending":"Eine Stimme ist noch nicht bestätigt. Wähle eine Karte, um sie zuerst zu prüfen.","signAgain":"Melde dich auf der Check-in-Seite erneut an.","loadError":"Die Abstimmung konnte nicht geladen werden. Lade die Seite gleich erneut.","choose":"Für {name} abstimmen","retry":"Erneut prüfen","checking":"Prüfe das Ergebnis deiner vorher bestätigten Stimme.","cost":"{count} KP verwenden · {balance} KP übrig","held":"Guthaben: {balance} KP","sending":"Deine Stimme wird geprüft…","sent":"Du hast {count} Stimme(n) für {name} abgegeben.","round":"Der Abstimmungszeitraum hat gewechselt. Stimme in der neuen Runde ab.","insufficient":"Du hast nicht genug KP.","bad":"Prüfe deine Stimme und versuche es erneut.","unknown":"Das Ergebnis konnte nicht bestätigt werden. Wähle Erneut prüfen, um dieselbe Anfrage zu wiederholen.","votes":"{count} Stimme(n)"},
+  "pt": {"back":"← Voltar ao registro","guide":"Guia","title":"Votação de personagens","prompt":"Escolha o personagem que você quer apoiar.","balance":"Meus KP","deadline":"Encerramento (UTC)","monday":"Seg. 00:00","unit":"Por voto","ranking":"Classificação","period":"Período da classificação","current":"Esta semana","previous":"Top 3 anterior","currentTop":"Top 3 desta semana","previousTop":"Top 3 da semana passada","loading":"Carregando votos…","choices":"Vote nesta semana","guideTitle":"Guia de votação","how":"Como votar","howText":"Escolha um personagem e informe a quantidade de votos. Cada voto custa 1 KP. Ao confirmar, os KP serão descontados do saldo.","counting":"Como os votos são contados","countText":"Os votos confirmados na semana são somados por personagem. Empates compartilham a mesma posição.","weekly":"Encerramento semanal","weeklyText":"A votação termina toda segunda-feira às 00:00 UTC. Veja o resultado no Top 3 anterior. Os KP não usados ficam disponíveis na semana seguinte.","ok":"OK","rate":"1 KP = 1 voto","quantity":"Quantidade de votos","close":"Fechar","confirm":"Confirmar voto","empty":"Ainda não há votos contabilizados.","signIn":"Entre com Pi na página de registro para votar.","pending":"Há um voto ainda não confirmado. Selecione uma carta para verificá-lo primeiro.","signAgain":"Entre novamente pela página de registro.","loadError":"Não foi possível carregar a votação. Atualize a página daqui a pouco.","choose":"Votar em {name}","retry":"Verificar novamente","checking":"Verifique o resultado do voto que você confirmou antes.","cost":"Usar {count} KP · restam {balance} KP","held":"Saldo: {balance} KP","sending":"Verificando seu voto…","sent":"Você deu {count} voto(s) para {name}.","round":"O período de votação mudou. Vote na nova rodada.","insufficient":"Você não tem KP suficientes.","bad":"Revise o voto e tente novamente.","unknown":"Não foi possível confirmar o resultado. Selecione Verificar novamente para repetir a mesma solicitação.","votes":"{count} voto(s)"}
+};
+const voteNames = {
+  "zh": {"sero":"Sero","chesy":"Chesy","chery":"Chery","chemi":"Chemi","dumboo":"Dumboo","ddboaq":"Hungry Monster","water_ghost":"水鬼","dong_girl":"童女","egg":"蛋鬼","bbeaq":"瘦瘦饿鬼","dong_boy":"童子","geuseundae":"Geusundae","dokkaebi":"鬼怪","gumiho":"九尾狐","jiangshi":"僵尸","dracula":"德古拉","frankenstein":"弗兰肯斯坦","oni":"鬼"},
+  "ja": {"sero":"Sero","chesy":"Chesy","chery":"Chery","chemi":"Chemi","dumboo":"Dumboo","ddboaq":"Hungry Monster","water_ghost":"水鬼","dong_girl":"童女","egg":"卵鬼","bbeaq":"やせっぽち餓鬼","dong_boy":"童子","geuseundae":"Geusundae","dokkaebi":"トッケビ","gumiho":"九尾の狐","jiangshi":"キョンシー","dracula":"ドラキュラ","frankenstein":"フランケンシュタイン","oni":"鬼"},
+  "vi": {"sero":"Sero","chesy":"Chesy","chery":"Chery","chemi":"Chemi","dumboo":"Dumboo","ddboaq":"Hungry Monster","water_ghost":"Ma Nước","dong_girl":"Đồng Nữ","egg":"Ma trứng","bbeaq":"Quái Vật Đói Gầy","dong_boy":"Đồng Tử","geuseundae":"Geusundae","dokkaebi":"Dokkaebi","gumiho":"Hồ ly chín đuôi","jiangshi":"Cương thi","dracula":"Dracula","frankenstein":"Frankenstein","oni":"Oni"},
+  "id": {"sero":"Sero","chesy":"Chesy","chery":"Chery","chemi":"Chemi","dumboo":"Dumboo","ddboaq":"Monster Rakus","water_ghost":"Hantu Air","dong_girl":"Dongnyeo","egg":"Hantu Telur","bbeaq":"Monster Rakus Kurus","dong_boy":"Dongja","geuseundae":"Geusundae","dokkaebi":"Dokkaebi","gumiho":"Rubah Berekor Sembilan","jiangshi":"Jiangshi","dracula":"Dracula","frankenstein":"Frankenstein","oni":"Oni"},
+  "es": {"sero":"Sero","chesy":"Chesy","chery":"Chery","chemi":"Chemi","dumboo":"Dumboo","ddboaq":"Monstruo hambriento","water_ghost":"Fantasma del agua","dong_girl":"Dongnyeo","egg":"Fantasma huevo","bbeaq":"Monstruo hambriento delgado","dong_boy":"Dongja","geuseundae":"Geusundae","dokkaebi":"Dokkaebi","gumiho":"Gumiho","jiangshi":"Jiangshi","dracula":"Drácula","frankenstein":"Frankenstein","oni":"Oni"},
+  "fr": {"sero":"Sero","chesy":"Chesy","chery":"Chery","chemi":"Chemi","dumboo":"Dumboo","ddboaq":"Monstre affamé","water_ghost":"Fantôme de l’eau","dong_girl":"Dongnyeo","egg":"Fantôme œuf","bbeaq":"Monstre affamé maigre","dong_boy":"Dongja","geuseundae":"Geusundae","dokkaebi":"Dokkaebi","gumiho":"Gumiho","jiangshi":"Jiangshi","dracula":"Dracula","frankenstein":"Frankenstein","oni":"Oni"},
+  "de": {"sero":"Sero","chesy":"Chesy","chery":"Chery","chemi":"Chemi","dumboo":"Dumboo","ddboaq":"Hungriges Monster","water_ghost":"Wassergeist","dong_girl":"Dongnyeo","egg":"Eiergeist","bbeaq":"Dünnes hungriges Monster","dong_boy":"Dongja","geuseundae":"Geusundae","dokkaebi":"Dokkaebi","gumiho":"Gumiho","jiangshi":"Jiangshi","dracula":"Dracula","frankenstein":"Frankenstein","oni":"Oni"},
+  "pt": {"sero":"Sero","chesy":"Chesy","chery":"Chery","chemi":"Chemi","dumboo":"Dumboo","ddboaq":"Monstro faminto","water_ghost":"Fantasma da água","dong_girl":"Dongnyeo","egg":"Fantasma ovo","bbeaq":"Monstro faminto magro","dong_boy":"Dongja","geuseundae":"Geusundae","dokkaebi":"Dokkaebi","gumiho":"Gumiho","jiangshi":"Jiangshi","dracula":"Drácula","frankenstein":"Frankenstein","oni":"Oni"}
+};
+const monsterVoteNames = { bbeaq: "S·K Monster", ddboaq: "H Monster" };
+const shortVoteNames = {
+  en: { dong_boy: "Boy Ghost", dong_girl: "Girl Ghost", ...monsterVoteNames },
+  zh: { ddboaq: "胖饿鬼" },
+  ja: { ddboaq: "大食い餓鬼", bbeaq: "やせ餓鬼", frankenstein: "フランケン" },
+  vi: { ddboaq: "Quái Đói", bbeaq: "Quái Gầy", gumiho: "Hồ Ly" },
+  id: { ddboaq: "Si Rakus", bbeaq: "Si Kurus", gumiho: "Gumiho" },
+  es: { ...monsterVoteNames, water_ghost: "Espectro", egg: "Huevo" },
+  fr: { ...monsterVoteNames, water_ghost: "Esprit d’eau", egg: "Œuf fantôme" },
+  de: { ...monsterVoteNames },
+  pt: { ...monsterVoteNames, water_ghost: "Fantasma", egg: "Ovo Fantasma" }
+};
+const preferredLanguage = localStorage.getItem("kmon-language");
+const language = Object.hasOwn(voteCopy, preferredLanguage) ? preferredLanguage : "en";
+const locale = new Intl.NumberFormat(language);
+const countFormat = new Intl.PluralRules(language);
+function t(key, values = {}) {
+  let message = voteCopy[language][key];
+  if (values.count !== undefined) {
+    const singular = countFormat.select(values.count) === "one";
+    message = message.replace(/\(([sn])\)/g, (_, suffix) => singular ? "" : suffix);
+  }
+  return message.replace(/\{(\w+)\}/g, (_, field) =>
+    typeof values[field] === "number" ? locale.format(values[field]) : values[field]);
+}
+function characterName(character) {
+  return voteNames[language]?.[character.id] || character[language] || character.en;
+}
+function setDisplayName(element, character) {
+  const fullName = characterName(character);
+  const label = shortVoteNames[language]?.[character.id] || fullName;
+  element.textContent = label;
+  element.title = fullName;
+  element.classList.toggle("long-name", label.length >= 9 || character.id === "frankenstein");
+}
+document.documentElement.lang = language;
+document.title = "Kmon | " + t("title");
+for (const element of document.querySelectorAll("[data-copy]")) {
+  element.textContent = t(element.dataset.copy);
+}
+for (const element of document.querySelectorAll("[data-copy-label]")) {
+  element.setAttribute("aria-label", t(element.dataset.copyLabel));
+}
+const charactersById = new Map(voteCharacters.map(character => [character.id, character]));
+let overview;
+let selected;
+let pending;
+let submitting = false;
+
+$("guide-open").addEventListener("click", () => $("vote-guide").showModal());
+const rankingButtons = document.querySelectorAll("[data-ranking]");
+for (const button of rankingButtons) {
+  button.addEventListener("click", () => {
+    for (const option of rankingButtons) {
+      const active = option === button;
+      option.setAttribute("aria-pressed", String(active));
+      $(option.getAttribute("aria-controls")).hidden = !active;
+    }
+  });
+}
+
+function renderRanking(id, entries) {
+  const wrapper = $(id);
+  const list = wrapper.querySelector("ol");
+  list.replaceChildren();
+  let rank = 0;
+  entries.forEach((row, index) => {
+    if (row.votes !== entries[index - 1]?.votes) rank = index + 1;
+    const character = charactersById.get(row.character_id);
+    if (!character || rank > 3) return;
+    const item = document.createElement("li");
+    const position = document.createElement("span");
+    position.className = "rank";
+    position.textContent = language === "ko" ? rank + "위" : "#" + locale.format(rank);
+    item.className = "rank-entry";
+    const thumbnail = document.createElement("img");
+    thumbnail.alt = "";
+    thumbnail.width = 44;
+    thumbnail.height = 44;
+    thumbnail.loading = "lazy";
+    thumbnail.decoding = "async";
+    thumbnail.src = character.image;
+    const name = document.createElement("span");
+    name.className = "rank-name";
+    setDisplayName(name, character);
+    const total = document.createElement("span");
+    total.className = "rank-total";
+    total.textContent = t("votes", { count: row.votes });
+    item.append(position, thumbnail, name, total);
+    list.append(item);
+  });
+  wrapper.querySelector(".rank-status").textContent = list.children.length ? "" : t("empty");
+}
+
+function render(data) {
+  overview = data;
+  $("kp-balance").textContent = data.balance === null ? "—" : locale.format(data.balance);
+  renderRanking("current-ranking", data.current);
+  renderRanking("previous-ranking", data.previous);
+  voteStatus.textContent = data.balance === null ? t("signIn") : "";
+}
+
+async function fetchVote(options = {}) {
+  const headers = token ? { Authorization: "Bearer " + token } : {};
+  if (options.body) headers["Content-Type"] = "application/json";
+  const response = await fetch(voteEndpoint, { ...options, headers, cache: "no-store" });
+  const body = await response.json();
+  if (!response.ok) {
+    const error = new Error(body.error);
+    error.status = response.status;
+    throw error;
+  }
+  if (body.network !== "mainnet") throw new Error("invalid_network");
+  return body;
+}
+
+function pendingKey() {
+  return "kmon_mainnet_pending_vote:" + overview.account_id;
+}
+
+async function loadVoting() {
+  try {
+    render(await fetchVote());
+    if (overview.account_id) {
+      pending = JSON.parse(sessionStorage.getItem(pendingKey()));
+    }
+    if (pending) voteStatus.textContent = t("pending");
+  } catch (error) {
+    voteStatus.textContent = error.status === 401
+      ? t("signAgain")
+      : t("loadError");
+    if (!overview) {
+      for (const status of document.querySelectorAll(".ranking .rank-status")) {
+        status.textContent = voteStatus.textContent;
+      }
+    }
+  }
+}
+
+function showBallot(character) {
+  if (!overview?.account_id) {
+    voteStatus.textContent = t("signIn");
+    return;
+  }
+  selected = pending ? charactersById.get(pending.character_id) : character;
+  $("dialog-title").textContent = t("choose", { name: characterName(selected) });
+  $("dialog-art").src = selected.image;
+  quantity.max = overview.balance;
+  quantity.value = pending ? pending.votes : "";
+  quantity.readOnly = Boolean(pending);
+  updateCost();
+  ballot.showModal();
+}
+
+const displayRoster = [...voteCharacters];
+for (let last = displayRoster.length - 1; last > 0; last--) {
+  const pick = Math.floor(Math.random() * (last + 1));
+  [displayRoster[last], displayRoster[pick]] = [displayRoster[pick], displayRoster[last]];
+}
+for (const character of displayRoster) {
+  const card = document.createElement("article");
+  card.className = "character";
+  const art = document.createElement("div");
+  art.className = "art";
+  const img = new Image();
+  img.src = character.image;
+  img.alt = "";
+  img.loading = "lazy";
+  img.decoding = "async";
+  art.append(img);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-label", t("choose", { name: characterName(character) }));
+  const name = document.createElement("span");
+  name.className = "name";
+  setDisplayName(name, character);
+  button.append(art, name);
+  button.addEventListener("click", () => showBallot(character));
+  card.append(button);
+  $("characters").append(card);
+}
+
+function updateCost() {
+  const count = quantity.valueAsNumber;
+  const valid = Number.isSafeInteger(count) && count > 0 && count <= overview.balance;
+  confirm.disabled = submitting || (!pending && !valid);
+  confirm.textContent = pending ? t("retry") : t("confirm");
+  voteCost.textContent = pending ? t("checking")
+    : valid ? t("cost", { count, balance: overview.balance - count })
+    : t("held", { balance: overview.balance });
+}
+
+quantity.addEventListener("input", updateCost);
+ballot.addEventListener("cancel", event => {
+  if (submitting) event.preventDefault();
+});
+confirm.addEventListener("click", async () => {
+  if (submitting || confirm.disabled) return;
+  if (!pending) {
+    pending = {
+      request_id: crypto.randomUUID(),
+      character_id: selected.id,
+      votes: quantity.valueAsNumber,
+      week_start: overview.week_start
+    };
+    sessionStorage.setItem(pendingKey(), JSON.stringify(pending));
+  }
+  submitting = true;
+  quantity.readOnly = true;
+  $("vote-cancel").disabled = true;
+  confirm.disabled = true;
+  voteCost.textContent = t("sending");
+  try {
+    const data = await fetchVote({ method: "POST", body: JSON.stringify(pending) });
+    sessionStorage.removeItem(pendingKey());
+    const name = characterName(charactersById.get(pending.character_id));
+    const sent = pending.votes;
+    pending = null;
+    render(data);
+    voteStatus.textContent = t("sent", { name, count: sent });
+    ballot.close();
+  } catch (error) {
+    if (error.status === 409 || error.status === 400) {
+      sessionStorage.removeItem(pendingKey());
+      pending = null;
+      ballot.close();
+      await loadVoting();
+      voteStatus.textContent = error.message === "round_closed" ? t("round")
+        : error.message === "insufficient_kp" ? t("insufficient") : t("bad");
+    } else {
+      voteCost.textContent = error.status === 401 ? t("signAgain")
+        : t("unknown");
+      confirm.textContent = t("retry");
+    }
+  } finally {
+    submitting = false;
+    $("vote-cancel").disabled = false;
+    if (ballot.open) confirm.disabled = false;
+  }
+});
+
+loadVoting();
+</script>
+</body>
+</html>
