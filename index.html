@@ -2153,7 +2153,11 @@ async function createGallery(galleryId, images, description, loadManifest = true
 
   imageFiles.forEach((fileName, index) => {
     const image = document.createElement("img");
-    image.src = fileName;
+    const optimizedStill = /^(geuseundae|dokkaebi|gumiho)_[1-4]\.png$/.test(fileName);
+    if (optimizedStill) {
+      image.addEventListener("error", () => { image.src = fileName; }, { once: true });
+    }
+    image.src = optimizedStill ? "still-media/" + fileName.replace(/\.png$/, ".webp") : fileName;
     image.alt = "캐릭터 이미지 " + (index + 1);
     image.loading = "lazy"; image.decoding = "async";
     gallery.appendChild(image);
