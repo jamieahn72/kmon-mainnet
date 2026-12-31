@@ -1736,6 +1736,7 @@ html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
 <main id="episode-list-page" style="display:none; min-height:80vh;"></main>
 
 <main id="water_ghost-episode-detail" class="character-detail" style="display:none">
+  <a class="detail-back" href="#water_ghost" data-sero-episode-back>도감 보기</a>
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="1"></h1></div>
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
@@ -1750,6 +1751,7 @@ html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
 </main>
 
 <main id="egg-episode-detail" class="character-detail" style="display:none">
+  <a class="detail-back" href="#egg" data-sero-episode-back>도감 보기</a>
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="2"></h1></div>
     <div class="episode-video">
@@ -1764,6 +1766,7 @@ html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
 </main>
 
 <main id="ddboaq-episode-detail" class="character-detail" style="display:none">
+  <a class="detail-back" href="#ddboaq" data-sero-episode-back>도감 보기</a>
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="3"></h1></div>
     <div class="episode-video">
@@ -1778,6 +1781,7 @@ html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
 </main>
 
 <main id="chery-episode-detail" class="character-detail" style="display:none">
+  <a class="detail-back" href="#chery" data-sero-episode-back>도감 보기</a>
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="4"></h1></div>
     <div class="episode-video">
@@ -1792,6 +1796,7 @@ html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
 </main>
 
 <main id="jiangshi-episode-detail" class="character-detail" style="display:none">
+  <a class="detail-back" href="#jiangshi" data-sero-episode-back>도감 보기</a>
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="5"></h1></div>
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
@@ -1806,6 +1811,7 @@ html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
 </main>
 
 <main id="dracula-episode-detail" class="character-detail" style="display:none">
+  <a class="detail-back" href="#dracula" data-sero-episode-back>도감 보기</a>
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="7"></h1></div>
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
@@ -1820,6 +1826,7 @@ html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
 </main>
 
 <main id="gumiho-episode-detail" class="character-detail" style="display:none">
+  <a class="detail-back" href="#gumiho" data-sero-episode-back>도감 보기</a>
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="8">EP.08 구미호</h1></div>
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
@@ -5529,7 +5536,10 @@ function renderRelatedPreviews(slot, cards) {
 }
 
 function renderSeroRelated() {
-  document.querySelector("[data-sero-episode-back]").textContent = (relatedLinkLabels[activeLanguage] || relatedLinkLabels.ko)[0];
+  const [bestiaryLabel] = relatedLinkLabels[activeLanguage] || relatedLinkLabels.ko;
+  document.querySelectorAll("[data-sero-episode-back]").forEach(link => {
+    link.textContent = bestiaryLabel;
+  });
   document.querySelectorAll("[data-related-title], [data-sero-episode-title]").forEach(node => {
     node.textContent = document.getElementById("episode-title-" + (node.dataset.relatedTitle || "6")).textContent;
     if (node.closest(".sero-episode-link")) {
