@@ -2239,6 +2239,26 @@ const monsters = [
   {"name":"오니 (Oni)","description":"일본 요괴 : 오니","thumbnail":"oni_thumbnail_1.webp","hash":"#oni"}
 ];
 const MONSTERS_PER_PAGE = 12;
+const mobileBestiaryThumbnails = {
+  "sero_thumbnail_1.webp": "bestiary-thumbs/thumb-sero_thumbnail_1-256.webp",
+  "chesy_thumbnail_1.webp": "bestiary-thumbs/thumb-chesy_thumbnail_1-256.webp",
+  "chery_thumbnail_1.webp": "bestiary-thumbs/thumb-chery_thumbnail_1-256.webp",
+  "chemi_thumbnail_1.webp": "bestiary-thumbs/thumb-chemi_thumbnail_1-256.webp",
+  "dumboo_thumbnail_1.webp": "bestiary-thumbs/thumb-dumboo_thumbnail_1-256.webp",
+  "ddboaq_thumbnail_1.webp": "bestiary-thumbs/thumb-ddboaq_thumbnail_1-256.webp",
+  "water_ghost_thumbnail_1.webp": "bestiary-thumbs/thumb-water_ghost_thumbnail_1-256.webp",
+  "dong_girl_thumbnail_1.webp": "bestiary-thumbs/thumb-dong_girl_thumbnail_1-256.webp",
+  "egg_1_updated.webp": "bestiary-thumbs/thumb-egg_1_updated-256.webp",
+  "bbeaq_thumbnail_1.webp": "bestiary-thumbs/thumb-bbeaq_thumbnail_1-256.webp",
+  "dong_boy_thumbnail_1.webp": "bestiary-thumbs/thumb-dong_boy_thumbnail_1-256.webp",
+  "geuseundae_thumbnail_1.png": "bestiary-thumbs/thumb-geuseundae_thumbnail_1-256.webp",
+  "dokkaebi_thumbnail_1.png": "bestiary-thumbs/thumb-dokkaebi_thumbnail_1-256.webp",
+  "gumiho_thumbnail_1.png": "bestiary-thumbs/thumb-gumiho_thumbnail_1-256.webp",
+  "Jiangshi_thumbnail_1.webp": "bestiary-thumbs/thumb-Jiangshi_thumbnail_1-256.webp",
+  "dracula_thumbnail_1.webp": "bestiary-thumbs/thumb-dracula_thumbnail_1-256.webp",
+  "frankenstein_thumbnail_1.webp": "bestiary-thumbs/thumb-frankenstein_thumbnail_1-256.webp",
+  "oni_thumbnail_1.webp": "bestiary-thumbs/thumb-oni_thumbnail_1-256.webp"
+};
 let monsterIndexPage = 1;
 
 function renderMonsterIndex(page=1) {
@@ -2250,6 +2270,7 @@ function renderMonsterIndex(page=1) {
   grid.innerHTML = "";
   const start = (monsterIndexPage-1)*MONSTERS_PER_PAGE;
   const visible = monsters.slice(start,start+MONSTERS_PER_PAGE);
+  const useMobileThumbnails = matchMedia("(max-width: 600px)").matches;
 
   visible.forEach((monster, visibleIndex) => {
     const monsterDataIndex = start + visibleIndex;
@@ -2272,9 +2293,15 @@ function renderMonsterIndex(page=1) {
     const art = document.createElement("div");
     art.className = "card-art";
     const image = document.createElement("img");
-    image.src = monster.thumbnail;
+    const mobileThumbnail = useMobileThumbnails && mobileBestiaryThumbnails[monster.thumbnail];
     image.alt = localizedMonster[0];
-    image.loading = "lazy"; image.decoding = "async";
+    image.loading = useMobileThumbnails && visibleIndex < 6 ? "eager" : "lazy";
+    image.decoding = "async";
+    if (mobileThumbnail) {
+      if (visibleIndex < 3) image.fetchPriority = "high";
+      image.addEventListener("error", () => { image.src = monster.thumbnail; }, { once: true });
+    }
+    image.src = mobileThumbnail || monster.thumbnail;
     art.appendChild(image);
     const title = document.createElement("h3");
     title.textContent = localizedMonster[0];
