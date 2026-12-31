@@ -2261,12 +2261,22 @@ const mobileBestiaryThumbnails = {
 };
 let monsterIndexPage = 1;
 
+function clearPendingBestiaryThumbnails() {
+  document.querySelectorAll("#monster-index-grid img[data-mobile-thumb]").forEach(image => {
+    if (!image.complete) {
+      image.onerror = null;
+      image.removeAttribute("src");
+    }
+  });
+}
+
 function renderMonsterIndex(page=1) {
   const grid = document.getElementById("monster-index-grid");
   const pagination = document.getElementById("monster-pagination");
   if (!grid || !pagination) return;
   const pageCount = Math.max(1,Math.ceil(monsters.length/MONSTERS_PER_PAGE));
   monsterIndexPage = Math.min(Math.max(1,page),pageCount);
+  clearPendingBestiaryThumbnails();
   grid.innerHTML = "";
   const start = (monsterIndexPage-1)*MONSTERS_PER_PAGE;
   const visible = monsters.slice(start,start+MONSTERS_PER_PAGE);
@@ -2299,7 +2309,11 @@ function renderMonsterIndex(page=1) {
     image.decoding = "async";
     if (mobileThumbnail) {
       if (visibleIndex < 3) image.fetchPriority = "high";
-      image.addEventListener("error", () => { image.src = monster.thumbnail; }, { once: true });
+      image.dataset.mobileThumb = "";
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = monster.thumbnail;
+      };
     }
     image.src = mobileThumbnail || monster.thumbnail;
     art.appendChild(image);
@@ -4137,6 +4151,7 @@ function updatePage() {
   const hash = window.location.hash;
   const previousHash = kmonRenderedHash;
   const changed = previousHash !== hash;
+  if (changed && previousHash === "#monster-index") clearPendingBestiaryThumbnails();
   if (changed && kmonIsList(previousHash)) kmonListScroll.set(previousHash, kmonLastScroll);
   kmonRenderedHash = hash;
   if (kmonRestoreFrame) cancelAnimationFrame(kmonRestoreFrame);
