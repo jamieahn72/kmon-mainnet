@@ -2087,6 +2087,17 @@ html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
+<main id="mummy-detail" class="character-detail">
+  <a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a>
+  <div class="detail-heading">
+    <div class="label">KMON CHARACTER</div>
+    <h1>미라 (Mummy)</h1>
+    <p class="detail-intro">고대 이집트 : 미라</p>
+  </div>
+  <div class="character-gallery" id="mummy-gallery"></div>
+  <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
+</main>
+
 <footer id="page-footer">© Kmon · Discover Korean Monsters</footer>
 
 <nav class="bottom-nav" id="bottom-nav" aria-label="주요 메뉴">
@@ -2132,7 +2143,7 @@ function renderCharacterDescription(element, description, characterName) {
   if (!element) return;
   element.textContent = description;
   const lines = description.split("\n");
-  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho", "jiangshi", "dracula", "frankenstein", "oni"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
+  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho", "jiangshi", "dracula", "frankenstein", "oni", "mummy"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
   if (abilityIndex < 0) return;
   element.textContent = lines.slice(0, abilityIndex).join("\n").trimEnd();
   const title = document.createElement("strong");
@@ -2243,7 +2254,8 @@ const monsters = [
   {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"Jiangshi_thumbnail_1.webp","hash":"#jiangshi"},
   {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"dracula_thumbnail_1.webp","hash":"#dracula"},
   {"name":"프랑켄슈타인 (Frankenstein)","description":"영국 소설 속 인조 괴물 : 프랑켄슈타인","thumbnail":"frankenstein_thumbnail_1.webp","hash":"#frankenstein"},
-  {"name":"오니 (Oni)","description":"일본 요괴 : 오니","thumbnail":"oni_thumbnail_1.webp","hash":"#oni"}
+  {"name":"오니 (Oni)","description":"일본 요괴 : 오니","thumbnail":"oni_thumbnail_1.webp","hash":"#oni"},
+  {"name":"미라 (Mummy)","description":"고대 이집트 : 미라","thumbnail":"mummy_thumbnail_1.webp","hash":"#mummy"}
 ];
 const MONSTERS_PER_PAGE = 12;
 const mobileBestiaryThumbnails = {
@@ -3897,8 +3909,67 @@ for (const [language, translation] of Object.entries(pageTranslations)) {
   translation.details.oni = detail;
 }
 
+const mummyTranslations = {
+  "ko": [
+    "미라 (Mummy)",
+    "고대 이집트 : 미라",
+    "누군가 오래된 석관을 여는 순간, 붕대 틈에서 호박색 눈을 번쩍 뜨는 미라!\n\n고대 이집트 사람들은 죽은 뒤에도 삶이 이어진다고 믿어 몸을 보존하고 아마포를 여러 겹 감쌌다. 가슴에 ‘심장 스카라브’라고 부르는 풍뎅이 모양의 부적을 놓기도 했다. 몸을 감싼 빛바랜 붕대와 가슴에 걸린 청록색 스카라브가 미라의 가장 눈에 띄는 특징이다.\n\n닫힌 석관 속에서는 아무리 가까이 귀를 대도 숨소리 하나 들리지 않는다. 누군가 무거운 뚜껑을 밀어 열면, 미라는 눈을 번쩍 뜨고 천천히 몸을 일으킨다. 그러고는 자기를 깨운 상대를 가만히 쳐다본다. 코와 입이 가려져 있으니 영문을 모르겠다는 눈빛도 노려보는 것처럼 보인다. 미라가 고개를 한 번 갸웃하는 사이, 뚜껑을 연 이는 벌써 복도 끝까지 달아나 있다.\n\n고유 능력 | 소중한 것을 간직하는 힘\n시간이 지나도 내게 소중한 것을 간직하도록 돕는다. 바쁜 일상에 묻혀 잊고 지낸 마음이나 기억을 다시 떠올리고, 그중 무엇을 오래 간직하고 싶은지 살피게 해 준다."
+  ],
+  "en": [
+    "Mummy",
+    "Ancient Egypt: Mummy",
+    "The moment someone opens an ancient stone sarcophagus, Mummy's amber eyes flash open between the bandages!\n\nThe ancient Egyptians believed that life continued after death, so they preserved the body and wrapped it in layers of linen. Sometimes they placed a beetle-shaped amulet known as a heart scarab on the chest. Mummy's most distinctive features are the faded bandages wrapped around the body and the turquoise scarab hanging on the chest.\n\nInside the closed sarcophagus, not a single breath can be heard, no matter how close you listen. When someone pushes open the heavy lid, Mummy's eyes snap open and Mummy slowly sits up, then silently stares at whoever woke them. With the nose and mouth hidden, even a bewildered look seems like a glare. By the time Mummy tilts their head, the person who opened the lid has already fled to the end of the corridor.\n\nSpecial Ability | The Power to Preserve What Matters\nHelps you hold on to what is precious to you, even as time passes. It brings back feelings and memories forgotten in the bustle of everyday life and helps you reflect on which of them you wish to treasure for years to come."
+  ],
+  "zh": [
+    "木乃伊（Mummy）",
+    "古埃及：木乃伊",
+    "有人打开古老石棺的一瞬间，木乃伊的琥珀色双眼从绷带缝隙中猛然睁开！\n\n古埃及人相信死后生命仍会延续，因此保存遗体，并用多层亚麻布包裹。有时还会在胸前放置一种称为“心脏圣甲虫”的甲虫形护身符。褪色的绷带和胸前悬挂的青绿色圣甲虫，是木乃伊最醒目的特征。\n\n即使把耳朵贴得再近，也听不到紧闭石棺里的一丝呼吸声。有人推开沉重的棺盖时，木乃伊会猛然睁开眼睛，慢慢坐起来，静静地望着唤醒自己的人。由于鼻子和嘴巴被遮住，就连困惑的眼神也像是在瞪人。木乃伊刚歪了一下脑袋，打开棺盖的人早已跑到了走廊尽头。\n\n专属能力 | 珍藏重要之物的力量\n帮助你即使在时光流逝后，也能珍藏对自己而言重要的事物。让你重新想起在忙碌日常中遗忘的心情与记忆，并思考其中有哪些值得长久珍藏。"
+  ],
+  "ja": [
+    "ミイラ（Mummy）",
+    "古代エジプト：ミイラ",
+    "誰かが古い石棺を開けた瞬間、包帯の隙間から琥珀色の目をぱっと見開くミイラ！\n\n古代エジプトの人々は死後も生命が続くと信じ、遺体を保存して何重もの亜麻布で包んだ。胸元に「ハート・スカラベ」と呼ばれる甲虫の形をした護符を置くこともあった。体を包む色あせた包帯と胸元に下げた青緑色のスカラベが、ミイラの最も目立つ特徴だ。\n\n閉じた石棺の中からは、どれほど耳を近づけても息ひとつ聞こえない。誰かが重いふたを押し開けると、ミイラはぱっと目を開き、ゆっくりと体を起こす。そして自分を起こした相手をじっと見つめる。鼻と口が隠れているので、何が起きたのかと戸惑う目つきさえ、にらんでいるように見える。ミイラが首をかしげる間に、ふたを開けた人はもう廊下の端まで逃げている。\n\n固有能力 | 大切なものを心に留める力\n時がたっても自分にとって大切なものを心に留めておけるよう助ける。忙しい日々に埋もれて忘れていた気持ちや思い出を再び思い出し、その中で何を長く大切にしたいのかを見つめ直せるようにしてくれる。"
+  ],
+  "vi": [
+    "Xác ướp (Mummy)",
+    "Ai Cập cổ đại: Xác ướp",
+    "Ngay khi ai đó mở chiếc quan tài đá cổ, đôi mắt màu hổ phách của Xác ướp bỗng mở choàng giữa những lớp băng!\n\nNgười Ai Cập cổ đại tin rằng sự sống vẫn tiếp diễn sau khi chết, nên họ bảo quản thi thể và quấn nhiều lớp vải lanh. Đôi khi họ còn đặt trên ngực một chiếc bùa hình bọ hung gọi là bọ hung trái tim. Những lớp băng đã bạc màu quấn quanh cơ thể và chiếc bọ hung màu xanh ngọc treo trước ngực là đặc điểm nổi bật nhất của Xác ướp.\n\nBên trong quan tài đá đóng kín, dù ghé tai sát đến đâu cũng không nghe thấy một hơi thở. Khi ai đó đẩy chiếc nắp nặng mở ra, Xác ướp mở choàng mắt, từ từ ngồi dậy rồi lặng lẽ nhìn người đã đánh thức mình. Vì mũi và miệng đều bị che kín, ngay cả ánh mắt ngơ ngác cũng trông như đang lườm. Vừa lúc Xác ướp nghiêng đầu, người mở nắp đã chạy đến tận cuối hành lang.\n\nNăng lực đặc biệt | Sức mạnh gìn giữ điều quý giá\nGiúp bạn gìn giữ những điều quý giá đối với mình dù thời gian trôi qua. Khơi lại những cảm xúc và ký ức bị lãng quên giữa cuộc sống bận rộn, giúp bạn suy ngẫm xem điều nào mình muốn trân trọng lâu dài."
+  ],
+  "id": [
+    "Mumi (Mummy)",
+    "Mesir Kuno: Mumi",
+    "Saat seseorang membuka sarkofagus batu tua, mata Mumi yang berwarna ambar seketika terbuka di sela-sela perban!\n\nOrang Mesir kuno percaya bahwa kehidupan berlanjut setelah kematian, sehingga mereka mengawetkan jenazah dan membungkusnya dengan berlapis-lapis kain linen. Terkadang mereka juga meletakkan jimat berbentuk kumbang yang disebut skarab jantung di dada. Perban yang telah pudar dan skarab berwarna hijau kebiruan yang tergantung di dada adalah ciri Mumi yang paling mencolok.\n\nDi dalam sarkofagus yang tertutup, tak terdengar satu embusan napas pun meski telinga didekatkan. Ketika seseorang mendorong tutup yang berat hingga terbuka, Mumi membuka mata lebar-lebar, perlahan bangkit, lalu menatap orang yang membangunkannya dalam diam. Karena hidung dan mulutnya tertutup, tatapan bingung pun terlihat seperti tatapan tajam. Saat Mumi baru saja memiringkan kepala, orang yang membuka tutup sudah kabur sampai ke ujung lorong.\n\nKemampuan Khusus | Kekuatan Menjaga Hal Berharga\nMembantu Anda menjaga hal-hal yang berharga bagi diri Anda meski waktu berlalu. Mengingatkan kembali perasaan dan kenangan yang terlupakan di tengah kesibukan sehari-hari serta membantu Anda menentukan mana yang ingin disimpan dan dihargai dalam waktu lama."
+  ],
+  "es": [
+    "Momia (Mummy)",
+    "Antiguo Egipto: Momia",
+    "En cuanto alguien abre un antiguo sarcófago de piedra, ¡los ojos de color ámbar de la Momia se abren de golpe entre las vendas!\n\nLos antiguos egipcios creían que la vida continuaba después de la muerte, por lo que conservaban el cuerpo y lo envolvían en varias capas de lino. A veces colocaban sobre el pecho un amuleto con forma de escarabajo llamado escarabeo del corazón. Las vendas descoloridas que envuelven su cuerpo y el escarabeo turquesa que cuelga de su pecho son los rasgos más destacados de la Momia.\n\nDentro del sarcófago cerrado no se oye ni una respiración, por mucho que se acerque el oído. Cuando alguien empuja la pesada tapa para abrirla, la Momia abre los ojos de golpe, se incorpora despacio y mira en silencio a quien la ha despertado. Como tiene la nariz y la boca cubiertas, hasta una mirada de desconcierto parece una mirada desafiante. Para cuando la Momia inclina la cabeza, quien abrió la tapa ya ha huido hasta el final del pasillo.\n\nHabilidad especial | El poder de conservar lo que importa\nTe ayuda a conservar aquello que te resulta valioso aunque pase el tiempo. Te permite recordar sentimientos y recuerdos olvidados entre las prisas del día a día y reflexionar sobre cuáles deseas atesorar durante mucho tiempo."
+  ],
+  "fr": [
+    "Momie (Mummy)",
+    "Égypte antique : Momie",
+    "Au moment où quelqu’un ouvre un vieux sarcophage de pierre, les yeux ambrés de la Momie s’ouvrent brusquement entre ses bandelettes !\n\nLes anciens Égyptiens croyaient que la vie se poursuivait après la mort. Ils préservaient donc le corps et l’enveloppaient de plusieurs couches de lin. Ils plaçaient parfois sur la poitrine une amulette en forme de scarabée, appelée scarabée de cœur. Les bandelettes décolorées qui enveloppent son corps et le scarabée turquoise suspendu à sa poitrine sont les traits les plus remarquables de la Momie.\n\nDans le sarcophage fermé, on n’entend pas le moindre souffle, même en approchant l’oreille. Lorsque quelqu’un pousse le lourd couvercle pour l’ouvrir, la Momie ouvre soudain les yeux, se redresse lentement et observe en silence la personne qui l’a réveillée. Son nez et sa bouche étant cachés, même son regard perplexe paraît sévère. Le temps que la Momie penche la tête, la personne qui a ouvert le couvercle s’est déjà enfuie jusqu’au bout du couloir.\n\nCapacité spéciale | Le pouvoir de préserver ce qui compte\nVous aide à conserver ce qui vous est précieux malgré le temps qui passe. Elle fait resurgir des sentiments et des souvenirs oubliés dans le tumulte du quotidien et vous aide à réfléchir à ceux que vous souhaitez chérir longtemps."
+  ],
+  "de": [
+    "Mumie (Mummy)",
+    "Altes Ägypten: Mumie",
+    "Sobald jemand einen uralten Steinsarkophag öffnet, reißt die Mumie zwischen ihren Bandagen die bernsteinfarbenen Augen auf!\n\nDie alten Ägypter glaubten, dass das Leben nach dem Tod weiterging. Deshalb konservierten sie den Körper und wickelten ihn in mehrere Lagen Leinen. Manchmal legten sie ein käferförmiges Amulett auf die Brust, das Herzskarabäus genannt wird. Die verblichenen Bandagen, die den Körper umhüllen, und der türkisfarbene Skarabäus an der Brust sind die auffälligsten Merkmale der Mumie.\n\nIm geschlossenen Sarkophag ist kein einziger Atemzug zu hören, selbst wenn man das Ohr ganz nah heranführt. Schiebt jemand den schweren Deckel auf, reißt die Mumie die Augen auf, richtet sich langsam auf und blickt schweigend die Person an, die sie geweckt hat. Da Nase und Mund verdeckt sind, wirkt selbst ihr verwirrter Blick wie ein finsteres Starren. Bis die Mumie den Kopf schief legt, ist die Person, die den Deckel geöffnet hat, längst ans Ende des Ganges geflohen.\n\nBesondere Fähigkeit | Die Kraft, Wertvolles zu bewahren\nHilft dir, das zu bewahren, was dir wichtig ist, auch wenn die Zeit vergeht. Sie lässt Gefühle und Erinnerungen wieder aufleben, die im hektischen Alltag in Vergessenheit geraten sind, und hilft dir zu erkennen, welche du lange in Ehren halten möchtest."
+  ],
+  "pt": [
+    "Múmia (Mummy)",
+    "Egito Antigo: Múmia",
+    "No instante em que alguém abre um antigo sarcófago de pedra, os olhos cor de âmbar da Múmia se abrem de repente por entre as bandagens!\n\nOs antigos egípcios acreditavam que a vida continuava após a morte. Por isso, preservavam o corpo e o envolviam em várias camadas de linho. Às vezes, colocavam sobre o peito um amuleto em forma de besouro chamado escaravelho do coração. As bandagens desbotadas que envolvem o corpo e o escaravelho turquesa pendurado no peito são as características mais marcantes da Múmia.\n\nDentro do sarcófago fechado, não se ouve nem uma respiração, por mais perto que se coloque o ouvido. Quando alguém empurra a pesada tampa para abri-la, a Múmia abre os olhos de repente, ergue-se lentamente e observa em silêncio quem a despertou. Como o nariz e a boca estão cobertos, até seu olhar confuso parece um olhar severo. Enquanto a Múmia inclina a cabeça, a pessoa que abriu a tampa já fugiu até o fim do corredor.\n\nHabilidade especial | O poder de preservar o que é precioso\nAjuda você a guardar aquilo que lhe é precioso, mesmo com a passagem do tempo. Traz de volta sentimentos e lembranças esquecidos na correria do dia a dia e ajuda você a refletir sobre quais deles deseja guardar por muito tempo."
+  ]
+};
+for (const [language, translation] of Object.entries(pageTranslations)) {
+  const detail = mummyTranslations[language];
+  translation.monsters.push(detail.slice(0, 2));
+  translation.details.mummy = detail;
+}
+
 let activeLanguage = "ko";
 createGallery("oni-gallery", ["oni_1.webp", "oni_2.webp", "oni_3.webp", "oni_4.webp"], oniTranslations.ko[2], false);
+createGallery("mummy-gallery", ["mummy_1.webp", "mummy_2.webp", "mummy_3.webp", "mummy_4.webp"], mummyTranslations.ko[2], false);
 function applyPageTranslations(language) {
   const t = pageTranslations[language] || pageTranslations.ko;
   activeLanguage = pageTranslations[language] ? language : "ko";
@@ -4188,7 +4259,8 @@ function updatePage() {
     "#jiangshi":"jiangshi-detail",
     "#dracula":"dracula-detail",
     "#frankenstein":"frankenstein-detail",
-    "#oni":"oni-detail"
+    "#oni":"oni-detail",
+    "#mummy":"mummy-detail"
   };
   const selectedPage = pages[hash] || null;
   const isDetailPage = selectedPage !== null;
@@ -4223,6 +4295,7 @@ function updatePage() {
     document.getElementById("dracula-detail").style.display = "none";
     document.getElementById("frankenstein-detail").style.display = "none";
     document.getElementById("oni-detail").style.display = "none";
+    document.getElementById("mummy-detail").style.display = "none";
     document.getElementById("monster-index-page").style.display = "none";
     document.getElementById("card-collection-page").style.display = "none";
     document.getElementById("page-footer").style.display = "none";
@@ -4279,6 +4352,7 @@ function updatePage() {
   document.getElementById("dracula-detail").style.display = selectedPage === "dracula-detail" ? "block" : "none";
   document.getElementById("frankenstein-detail").style.display = selectedPage === "frankenstein-detail" ? "block" : "none";
   document.getElementById("oni-detail").style.display = selectedPage === "oni-detail" ? "block" : "none";
+  document.getElementById("mummy-detail").style.display = selectedPage === "mummy-detail" ? "block" : "none";
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
